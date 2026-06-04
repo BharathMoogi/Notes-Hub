@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-ring: hsl(var(--ring));
+  
+  --radius-xl: var(--radius);
+  --radius-lg: calc(var(--radius) - 2px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 8px);
+
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@layer base {
+  :root {
+    --background: 140 20% 99%;
+    --foreground: 240 10% 3.9%;
+
+    --muted: 142 20% 96%;
+    --muted-foreground: 240 3.8% 46.1%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+
+    --border: 142 20% 92%;
+    --input: 142 20% 92%;
+
+    --primary: 142 76% 36%;
+    --primary-foreground: 355 100% 97%;
+
+    --secondary: 142 30% 94%;
+    --secondary-foreground: 142 80% 20%;
+
+    --accent: 142 30% 94%;
+    --accent-foreground: 142 80% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --ring: 142 76% 36%;
+
+    --radius: 1.25rem;
+  }
+
+  .dark {
+    --background: 140 20% 4%;
+    --foreground: 0 0% 98%;
+
+    --muted: 142 20% 8%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --popover: 140 20% 4%;
+    --popover-foreground: 0 0% 98%;
+
+    --card: 140 20% 4%;
+    --card-foreground: 0 0% 98%;
+
+    --border: 142 20% 12%;
+    --input: 142 20% 12%;
+
+    --primary: 142 76% 45%;
+    --primary-foreground: 144 100% 5%;
+
+    --secondary: 142 20% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --accent: 142 20% 12%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --ring: 142 76% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border selection:bg-green-100 selection:text-green-900;
+  }
+  body {
+    @apply bg-background text-foreground bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-green-50/50 via-background to-background min-h-screen antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/40 shadow-[0_8px_32px_0_rgba(34,197,94,0.05)];
+  }
+  .glass-dark {
+    @apply bg-white/40 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-500;
+  }
+}
